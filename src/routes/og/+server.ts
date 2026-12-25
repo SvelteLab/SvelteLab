@@ -1,5 +1,5 @@
-import { default_project_files } from '$lib/default_project_files';
-import { replSchema, type Directory, type Repl } from '$lib/schemas';
+import { default_project_files } from '#lib/default_project_files/index.js';
+import { replSchema, type Directory, type Repl } from '#lib/schemas.js';
 import { Resvg } from '@resvg/resvg-js';
 import he from 'he';
 import type PoketBase from 'pocketbase';
@@ -14,10 +14,6 @@ import type { FileSystemTree } from '@webcontainer/api';
 
 const height = 630;
 const width = 1200;
-
-export const config = {
-	runtime: 'nodejs20.x',
-};
 
 async function get_repl_from_id(id: string, pocketbase: PoketBase) {
 	const record = await pocketbase.collection('repls').getOne(id, {
