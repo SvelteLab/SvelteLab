@@ -15,10 +15,6 @@ import type { FileSystemTree } from '@webcontainer/api';
 const height = 630;
 const width = 1200;
 
-export const config = {
-	runtime: 'nodejs20.x',
-};
-
 async function get_repl_from_id(id: string, pocketbase: PoketBase) {
 	const record = await pocketbase.collection('repls').getOne(id, {
 		expand: 'user',
